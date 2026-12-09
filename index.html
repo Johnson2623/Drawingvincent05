@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 原創角色設計室 v4.0</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f9f3ff;color:#38264e}header{padding:28px 18px;text-align:center;background:linear-gradient(125deg,#35204f,#8056aa);color:#fff}h1{font-size:clamp(22px,4vw,34px);margin:8px}header p{margin:5px;color:#f1dcff}main{max-width:1100px;margin:auto;padding:16px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:16px}button,select,input,textarea{font:inherit;border:1px solid #cdb9e1;border-radius:10px;padding:10px;color:inherit;background:white;min-width:0}button{cursor:pointer}button:hover{border-color:#8151b1}button.active,.primary{background:#70439b;color:white;border-color:#70439b}button:disabled{opacity:.45;cursor:default}section{background:white;border:1px solid #e6d9f2;border-radius:18px;padding:20px;box-shadow:0 5px 20px #51336c0c}h2{margin-top:0}h3{margin:18px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:600;font-size:14px}select,input,textarea{width:100%}textarea{min-height:100px;resize:vertical}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.row button{flex:1}.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.checks label{border:1px solid #eadff4;border-radius:10px;padding:10px;display:flex;gap:8px;align-items:center}.checks input{width:auto;accent-color:#70439b}.hint{color:#725e86;font-size:14px;line-height:1.6}.item{border:1px solid #e6d9f2;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.item img{max-width:100%;max-height:280px;object-fit:contain}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f3fc;padding:12px;border-radius:10px}#status{min-height:24px;color:#65448a}a{color:#70439b}footer{text-align:center;padding:20px;color:#725e86}@media(max-width:520px){main{padding:10px}section{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}nav{grid-template-columns:repeat(2,1fr)}select,input{font-size:16px;padding:8px}.field label{font-size:13px}} </style></head><body><header><div>✦ ☾ ✧ ★ ✧ ☽ ✦</div><h1>AI 原創角色設計室 v4.0</h1><p>GitHub 獨立網站・雙生星月・AI 繪圖整合豪華版</p></header><main><nav id="nav"></nav><div id="status" role="status" aria-live="polite"></div><section id="panel"></section><div class="row" id="bottom"></div></main><footer>本機儲存・免 API 金鑰・外部 AI 生成圖片</footer><script>
+const raw=[
+['📖 基本資料',`角色名稱:瑪莉雅|莉可|妮姬婭|姬姬莉|艾莉娜|拉莉絲|露娜|莉莉安|星奈|雪莉
+英文名稱:Maria|Riko|Nikia|Hikiri|Elina|Alice|Luna|Lilian|Stella|Sherry
+稱號:星月公主|光之少女|精靈女王|夢境守護者|最強魔女|水晶天使|月光劍士|花之精靈|星辰女神|神秘少女
+性別:女孩|男孩|女性|男性|無性別|性別未知|女性外貌|男性外貌|中性外貌|可自由變化
+年齡:5歲|8歲|10歲|12歲|13歲|15歲|16歲|18歲|20歲|永遠不老
+生日:1月1日|2月14日|3月3日|4月4日|5月5日|6月6日|7月7日|8月8日|10月10日|12月25日
+身高:110公分|120公分|125公分|130公分|135公分|140公分|145公分|150公分|160公分|170公分
+種族:人類|精靈|天使|惡魔|妖精|神族|龍族|吸血鬼|人魚|幽靈
+身分:魔法少女|魔女|學生|公主|女王|女神|魔法師|守護者|劍士|偶像
+角色定位:主角|第二主角|配角|反派|最終反派|神秘角色|隱藏角色|主角的家人|主角的朋友|主角的對手`],
+['🌸 外貌個性',`個性:溫柔|害羞|冷酷|囂張|傲嬌|活潑|善良|腹黑|天然呆|神秘
+表情:微笑|害羞|冷酷|囂張|開心|生氣|哭泣|驚訝|無表情|堅定
+髮型:長直髮|超長直髮|短髮|雙馬尾|單馬尾|雙辮子|公主頭|長捲髮|雙丸子頭|姬髮式
+髮色:金色|黑色|銀白色|棕色|粉紅色|紫色|藍色|紅色|薄荷綠|雙色漸層
+瀏海:齊瀏海|斜瀏海|空氣瀏海|中分|八字瀏海|無瀏海|眉上瀏海|長瀏海|碎瀏海|側分瀏海
+瞳色:粉紅色|金色|紫色|藍色|紅色|綠色|黑色|銀色|異色瞳|彩虹色
+瞳孔形狀:普通瞳孔|星星瞳孔|愛心瞳孔|月亮瞳孔|水晶瞳孔|貓眼|花朵瞳孔|蝴蝶瞳孔|雪花瞳孔|魔法陣瞳孔
+耳朵:普通耳朵|精靈尖耳|貓耳|兔耳|狐狸耳|狼耳|熊耳|鹿耳|龍耳|妖精耳
+膚色:白皙|象牙白|自然膚色|暖米色|淡粉色|小麥色|蜜糖色|深棕色|淡紫色|珍珠光澤`],
+['👗 服裝設計',`服裝:魔法少女服|學校制服|水手服|和服|漢服|公主裙|甜美蘿莉塔|哥德蘿莉塔|女神禮服|精靈服
+服裝顏色:粉紅色|紫色|淡紫色|白色|黑色|藍色|紅色|金色|粉彩混色|夢幻漸層
+服裝細節:簡約|華麗|超華麗|蕾絲|荷葉邊|多層裙襬|星月刺繡|花朵刺繡|水晶裝飾|蝴蝶結裝飾
+袖子:長袖|短袖|泡泡袖|寬袖|和服袖|蕾絲袖|燈籠袖|喇叭袖|透明薄紗袖|無袖
+裙子:百褶裙|蓬蓬裙|長裙|及膝裙|多層裙|花瓣裙|公主裙|星空裙|蝴蝶裙|不穿裙子
+鞋子:長靴|短靴|小皮鞋|水晶鞋|運動鞋|木屐|芭蕾舞鞋|魔法鞋|蝴蝶結鞋|涼鞋
+翅膀:沒有翅膀|白色天使翅膀|黑色翅膀|蝴蝶翅膀|水晶翅膀|精靈翅膀|星月翅膀|六翼天使翅膀|花瓣翅膀|彩虹翅膀
+頭飾:蝴蝶結|皇冠|花冠|髮夾|蕾絲髮帶|魔法帽|月亮髮飾|星星髮飾|水晶髮飾|沒有頭飾`],
+['🔮 魔法能力',`實力等級:沒有魔法|初級|中級|高級|天才級|傳說級|神級|超神級|超越所有人|未知
+魔法能力:沒有魔法|星月魔法|光之魔法|黑暗魔法|時間魔法|空間魔法|冰雪魔法|火焰魔法|治癒魔法|全屬性魔法
+第二魔法能力:沒有|水之魔法|風之魔法|雷電魔法|花朵魔法|水晶魔法|夢境魔法|創造魔法|守護魔法|心靈魔法
+武器:沒有武器|魔法棒|星月法杖|長劍|雙劍|弓箭|魔法書|水晶球|魔法卡牌|魔法扇子
+必殺技名稱:星月終耀・永恆之光|聖光星耀・守護之陣|月光水晶之劍|星辰流星雨|永恆時間結界|夢幻蝴蝶之舞|冰雪女神降臨|光明天使之翼|銀河星辰爆發|無限魔法覺醒
+變身型態:沒有變身|魔法少女型態|覺醒型態|星月女神型態|光明型態|黑暗型態|天使型態|精靈女王型態|最終型態|隱藏型態
+魔法排名:第一名|第二名|第三名|第四名|第五名|前十名|普通|超越排名|無法測量|未知
+魔法力量來源:星星|月亮|太陽|自然|愛與希望|魔法水晶|家族傳承|天生能力|神秘力量|宇宙能量
+特殊能力:飛行|瞬間移動|時間停止|治癒傷口|預知未來|讀心術|隱身|召喚精靈|創造結界|無限魔力
+戰鬥方式:遠距離魔法|近距離劍術|弓箭射擊|防禦結界|治癒支援|召喚魔法|時間控制|空間移動|徒手魔法|不參與戰鬥`],
+['🏰 人物故事',`出生地:魔法王國|精靈王國|星月王國|天空之城|光之國度|人類世界|神界|魔法森林|水晶王國|未知
+過去經歷:沒有黑暗歷史|幸福的童年|普通的學生生活|曾經被霸凌|隱藏自己的力量|出生於王族|失去記憶|神秘過去|從小學習魔法|與家人一起冒險
+家庭身分:獨生女|姐姐|妹妹|雙胞胎姐姐|雙胞胎妹妹|哥哥|弟弟|三胞胎|家中長女|家中么女
+家人姓名:莉可|妮姬婭|姬姬莉|瑪莉雅|艾莉娜|拉莉絲|露娜|莉莉安|星奈|雪莉
+最好的朋友:姬姬莉|莉可|妮姬婭|瑪莉雅|艾莉娜|拉莉絲|八尋寧寧|花子君|露娜|沒有指定朋友
+敵人:沒有敵人|黑暗魔女|邪惡女王|嫉妒她的同學|霸凌者|黑暗精靈|神秘魔法師|暗影軍團|魔法對手|未知敵人
+喜歡的人:沒有特別喜歡的人|姐姐|妹妹|哥哥|弟弟|最好的朋友|魔法老師|家人|同班同學|秘密人物
+喜歡的東西:草莓蛋糕|馬卡龍|蝴蝶結|星星與月亮|可愛的小動物|花朵|魔法書|水晶寶石|漂亮的洋裝|與朋友相處
+討厭的東西:霸凌|爭吵|黑暗|孤單|欺騙|背叛|傷害朋友|破壞自然|不公平的事情|沒有特別討厭的東西
+角色秘密:其實是世界最強|真正身分是女神|擁有無限魔力|能夠控制時間|是王國的繼承人|擁有隱藏變身型態|能聽懂動物說話|擁有神秘的守護精靈|能實現願望|沒有秘密
+角色弱點:太害羞|太善良|害怕孤單|容易相信別人|害怕黑暗|容易緊張|魔法消耗過大|害怕失去朋友|不擅長表達自己|沒有已知弱點
+經典台詞:我會守護大家！|星星會指引我們。|請不要傷害我的朋友！|我才不會認輸呢！|月光啊，請賜予我力量！|有你們在，我就不害怕。|我的力量是為了守護。|奇蹟一定會出現！|相信自己，就能創造未來。|願星月永遠照耀著你。
+夢想與目標:成為最強魔法少女|守護自己的家人|讓世界充滿和平|成為精靈女王|交到更多朋友|成為魔法老師|探索整個世界|保護所有生命|建立夢幻王國|過幸福平凡的生活
+故事類型:幸福日常|魔法學院|友情冒險|姐妹故事|校園生活|王國守護|魔法成長|夢幻童話|奇幻旅行|溫馨家庭`],
+['🎨 圖片設定',`畫風:日系動漫|少女漫畫|夢幻童話|哥德藝術|可愛Q版|水彩插畫|奇幻動漫|精緻遊戲立繪|粉彩插畫|復古動漫
+背景:純色背景|魔法世界|魔法學院|星空|城堡|教室|花園|櫻花樹下|精靈王國|水晶宮殿
+動作:自然站立|坐著|微笑揮手|施展魔法|飛翔|拿著武器|跳舞|看書|害羞低頭|雙手比愛心
+構圖:半身人物|全身人物|角色特寫|角色三視圖|人物與表情一覽|人物與變身型態對照|雙人物合照|人物與武器展示|人物與魔法展示|多角度人物展示
+圖片比例:3:2 橫式|4:3 橫式|1:1 正方形|9:16 直式|16:9 寬螢幕|2:3 直式|3:4 直式|4:5 直式|5:4 橫式|21:9 超寬
+設定卡風格:華麗星月風|夢幻粉彩風|精靈花園風|紫色水晶風|黑暗哥德風|魔法學院風|簡約可愛風|金色神聖風|粉紅蝴蝶風|藍色冰雪風
+整體色調:粉紅與淡紫|金色與白色|藍色與銀色|紫色與黑色|薄荷綠與白色|櫻花粉色|夢幻彩虹|奶油粉彩|星空深藍|水晶透明色`],
+['👭 雙胞胎／多胞胎',`多胞胎類型:單人角色|同卵雙胞胎|異卵雙胞胎|雙胞胎姐妹|雙胞胎兄弟|龍鳳胎|三胞胎姐妹|三胞胎兄弟|四胞胎|五胞胎
+出生順序:姐姐|妹妹|哥哥|弟弟|大姐|二姐|三妹|長兄|二哥|最小的孩子
+雙胞胎姓名:莉可|妮姬婭|姬姬莉|瑪莉雅|艾莉娜|拉莉絲|露娜|莉莉安|星奈|雪莉
+外貌相似度:完全相同|非常相似|髮色不同|瞳色不同|髮型不同|服裝不同|表情不同|配色相反|部分相似|完全不同
+多胞胎個性:都溫柔|都害羞|都活潑|都冷酷|姐姐害羞妹妹活潑|姐姐冷酷妹妹溫柔|姐姐溫柔妹妹傲嬌|姐姐勇敢妹妹害羞|都調皮|個性完全相反
+多胞胎服裝:相同和服|相同魔法少女服|相同公主裙|相同制服|相同精靈服|相同天使服|相同蘿莉塔服|相同星月禮服|同款不同色|完全不同
+多胞胎配色:粉紅與紫色|藍色與粉紅|金色與銀色|白色與黑色|淡紫與天藍|粉紅與白色|紅色與藍色|薄荷綠與奶油色|相同粉彩色|夢幻彩虹色
+多胞胎魔法搭配:光與星月|太陽與月亮|花朵與水晶|冰雪與火焰|時間與空間|光明與黑暗|治癒與守護|都是星月魔法|都是全屬性魔法|都沒有魔法
+多胞胎實力關係:一樣強|姐姐較強|妹妹較強|都是神級|都是超神級|都超越所有人|姐姐第一妹妹第二|妹妹第一姐姐第二|合體後最強|未知
+感情關係:非常要好|形影不離|互相保護|偶爾鬥嘴|互相鼓勵|彼此競爭|心靈相通|一起學習魔法|一起冒險|永遠不分開
+雙生特殊能力:心靈感應|共享魔力|雙人變身|魔法合體|同步施法|互相治癒|交換能力|共同召喚|感應彼此的位置|沒有特殊能力
+合體必殺技:雙生星月・永恆之光|雙翼天使・神聖降臨|花月雙舞|雙星守護結界|日月交輝|夢幻雙生之箭|水晶雙重奏|雙生女神覺醒|無限星辰共鳴|沒有合體必殺技
+多胞胎童年:沒有黑暗歷史|幸福的童年|出生於精靈王國|從小一起學魔法|一起在魔法學院上課|出生於王族|一起守護家園|從小形影不離|一起環遊世界|平凡幸福的生活
+多胞胎動作:牽手|擁抱|一起微笑|背靠背|一起施展魔法|一起跳舞|一起飛翔|一起喝下午茶|一起看星空|共同施展必殺技`]];
+const sections=raw.map(([name,lines])=>[name,lines.split('\n').map(line=>{let i=line.indexOf(':');return [line.slice(0,i),line.slice(i+1).split('|')]})]);
+const accessories='🎀 蝴蝶結|👑 皇冠|花冠|髮夾|蕾絲髮帶|💎 水晶|珍珠|項鍊|耳環|手環|披風|魔法帽|小背包|玩偶|鈴鐺|羽毛|🪽 翅膀|🦋 蝴蝶|兔耳|貓耳'.split('|'), effects='🌙 月亮|⭐ 星星|❤️ 愛心|🌸 櫻花|魔法陣|黑暗光環|神聖光環|水晶碎片|發光粒子|彩虹|雪花|光之羽翼|夢幻泡泡|漂浮花瓣|星光瀑布|銀河|時間時鐘|魔法符文'.split('|'), intros='基本資料|個性介紹|外貌介紹|角色故事|魔法能力|必殺技|喜歡的東西|討厭的東西|角色弱點|角色秘密|經典台詞|朋友與敵人|家庭關係|魔法排名|變身型態|表情一覽|武器介紹|夢想與目標|能力數值|角色關係圖|雙胞胎介紹|姐妹故事|外貌對照|合體必殺技'.split('|'), modes='角色設定卡圖片|角色圖片＋獨立文字介紹|純角色圖片|純文字人物介紹|角色變身設定卡圖片|角色表情設定卡圖片|角色能力數值設定卡圖片|角色三視圖圖片|角色關係圖圖片|角色服裝設計卡圖片'.split('|'), extras='沒有黑暗歷史|魔法比所有人還強|隱藏真正的實力|擁有無限魔力|與姐姐一起冒險|與妹妹一起生活|從小在幸福家庭長大|保護所有朋友|被霸凌後覺醒魔法|與其他原創角色生活在同一世界'.split('|');
+const fresh=()=>({v:{畫風:'日系動漫',圖片比例:'3:2 橫式',設定卡風格:'華麗星月風',多胞胎類型:'單人角色'},members:{},acc:[],fx:[],intro:['基本資料','個性介紹','角色故事','魔法能力','必殺技','喜歡的東西'],extra:'',mode:modes[0]});
+const key='characterStudio4';let db={draft:fresh(),characters:[],works:[]},tab=0,person=2,editing=null;const $=id=>document.getElementById(id);function status(s){$('status').textContent=s}try{let saved=localStorage.getItem(key);if(saved)db=validate(JSON.parse(saved))}catch(e){status('無法讀取舊資料，請匯入備份。')}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));status('✓ 已自動儲存於此瀏覽器')}catch(e){status('儲存失敗：容量不足或瀏覽器限制，請立即匯出備份。')}}
+function count(d=db.draft){let t=d.v.多胞胎類型||'單人角色';return t.includes('五胞胎')?5:t.includes('四胞胎')?4:t.includes('三胞胎')?3:t==='單人角色'?1:2}
+function el(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}function btn(text,fn,cls){let b=el('button',text,cls);b.onclick=fn;return b}function row(parent,...children){let r=el('div',undefined,'row');r.append(...children);parent.append(r);return r}function hint(p,t){p.append(el('p',t,'hint'))}function title(p,t){p.append(el('h3',t))}function field(p,k,opts,obj,rerender=false){let w=el('div',undefined,'field'),l=el('label',k),s=el('select'),i=el('input');let val=obj[k]||'';let choices=[['','由 AI 決定'],...opts.map(x=>[x,x]),['__custom','自行輸入']];for(let [v,t] of choices){let o=el('option',t);o.value=v;s.append(o)}s.value=val&&!opts.includes(val)?'__custom':val;i.placeholder='自行設定';i.value=s.value==='__custom'?val:'';i.hidden=s.value!=='__custom';s.setAttribute('aria-label',k);i.setAttribute('aria-label',k+' 自訂');s.onchange=()=>{i.hidden=s.value!=='__custom';obj[k]=s.value==='__custom'?'':s.value; i.value='';save();if(rerender&&s.value!=='__custom')render()};i.oninput=()=>{obj[k]=i.value;save()};if(rerender)i.onchange=render;w.append(l,s,i);p.append(w)}
+function grid(p,fields,obj){let g=el('div',undefined,'grid');for(let [k,o] of fields)field(g,k,o,obj,k==='多胞胎類型');p.append(g)}function checks(p,opts,arr){let g=el('div',undefined,'checks');for(let x of opts){let l=el('label'),i=el('input');i.type='checkbox';i.checked=arr.includes(x);i.onchange=()=>{if(i.checked)arr.push(x);else arr.splice(arr.indexOf(x),1);save()};l.append(i,document.createTextNode(x));g.append(l)}p.append(g)}
+function prompt(d=db.draft){let n=count(d),multi=new Set(sections[6][1].map(f=>f[0])),fmt=o=>Object.entries(o||{}).filter(([k,v])=>v).map(([k,v])=>k+'：'+v).join('；');let v=Object.fromEntries(Object.entries(d.v).filter(([k])=>n>1||k==='多胞胎類型'||!multi.has(k)));let a=[`請製作${d.mode}，${n}位角色。${d.mode==='純文字人物介紹'?'只輸出文字，不生成圖片。':'依設定生成圖片；若為設定卡，使用清楚的繁體中文。'}`, '第一位角色及共同設定：'+fmt(v)];for(let i=2;i<=n;i++)a.push(`第${i}位角色獨立設定：`+fmt(d.members[i]));a.push('配件：'+d.acc.join('、'),'魔法特效：'+d.fx.join('、'),'繁體中文介紹項目：'+d.intro.filter(x=>n>1||intros.indexOf(x)<20).join('、'),'其他設定：'+d.extra,'各角色獨立設定優先於共同設定，保留指定家庭關係，未指定細節由AI創作。');return a.join('\n')}
+const labels=[...sections.map(s=>s[0]),'🎀 配件特效','📜 介紹項目','✨ AI 繪圖中心','📁 我的角色庫','🖼️ 作品管理'];function go(i){tab=i;render()}function render(){let d=db.draft,p=$('panel'),nav=$('nav');p.replaceChildren();nav.replaceChildren();labels.forEach((x,i)=>nav.append(btn(x,()=>go(i),tab===i?'active':'')));p.append(el('h2',labels[tab]));$('bottom').replaceChildren();if(tab<7){let fields=sections[tab][1];if(tab===6){hint(p,'選擇人數後，可為每位角色獨立設定。單人模式不輸出多胞胎資料。');fields=fields.filter((f,i)=>i===0||count()>1)}grid(p,fields,d.v);if(tab===6&&count()>1){person=Math.min(Math.max(2,person),count());title(p,'每位角色的獨立設定');hint(p,'第一位角色使用前五個分類。其他角色未設定的項目由 AI 依共同設定設計。');let r=row(p);for(let i=2;i<=count();i++)r.append(btn('第 '+i+' 位角色',()=>{person=i;render()},person===i?'active':''));let m=d.members[person]??={};for(let [name,fs] of sections.slice(0,5)){title(p,name);grid(p,fs,m)}}if(tab<6)row(p,btn('🎲 本頁隨機補齊',()=>{for(let [k,o] of fields)if(!d.v[k])d.v[k]=o[Math.floor(Math.random()*o.length)];save();render()}))}else if(tab===7){title(p,'人物配件');checks(p,accessories,d.acc);title(p,'魔法特效');checks(p,effects,d.fx)}else if(tab===8){let opts=intros.slice(0,count()>1?24:20);row(p,btn('全部選取',()=>{d.intro=[...opts];save();render()}),btn('取消全部',()=>{d.intro=[];save();render()}));checks(p,opts,d.intro);hint(p,'介紹項目越多，圖片中的文字可能越小。')}else if(tab===9){field(p,'其他補充設定',extras,{get 其他補充設定(){return d.extra},set 其他補充設定(v){d.extra=v;refresh()} });let s=el('select');modes.forEach(x=>{let o=el('option',x);s.append(o)});s.value=d.mode;s.onchange=()=>{d.mode=s.value;save();refresh()};title(p,'製作方式');p.append(s);title(p,'完整指令預覽');let t=el('textarea');t.readOnly=true;t.id='prompt';t.value=prompt();p.append(t);row(p,btn('複製指令',copy,'primary'),btn('儲存到角色庫',store));row(p,btn('開啟 ChatGPT',()=>openAI('https://chatgpt.com/'),'primary'),btn('開啟 Gemini',()=>openAI('https://gemini.google.com/'),'primary'));hint(p,'請複製指令，再到外部 AI 貼上並送出。網站本身不會生成圖片，也不需要 API 金鑰。若要維持舊角色外貌，請在 AI 對話附上參考圖片。')}else if(tab===10){row(p,btn('儲存目前角色',store,'primary'),btn('匯出完整備份',()=>download(JSON.stringify(db,null,2),'character-studio-backup.json','application/json')),btn('匯入備份',()=>importFile()));hint(p,'角色庫及作品保存在此瀏覽器；不會同步到 GitHub。匯入完整備份會取代目前資料。');for(let c of db.characters){let w=el('div',undefined,'item');w.append(el('strong',c.name),el('p',c.date));row(w,btn('載入編輯',()=>{if(confirm('以此角色取代目前草稿？')){db.draft=structuredClone(c.data);editing=c.id;save();go(0)}}),btn('匯出角色',()=>download(JSON.stringify(c.data,null,2),'character.json','application/json')),btn('刪除',()=>{if(confirm('刪除此角色？')){db.characters=db.characters.filter(x=>x.id!==c.id);if(editing===c.id)editing=null;save();render()}}));p.append(w)}if(!db.characters.length)hint(p,'尚未儲存角色。')}else{hint(p,'將 ChatGPT 或 Gemini 生成的圖片儲存後，上傳到這裡管理。圖片會存入本機資料庫備份；大型圖片可能超過瀏覽器容量。');let f=el('input');f.type='file';f.accept='image/png,image/jpeg,image/webp,image/gif';f.onchange=()=>{let file=f.files[0];if(!file)return;if(file.size>2500000){status('圖片超過 2.5 MB，請先縮小再上傳。');return}let reader=new FileReader();reader.onload=()=>{db.works.push({id:uid(),name:file.name,data:reader.result,date:new Date().toLocaleString(),character:d.v.角色名稱||'未命名'});save();render()};reader.readAsDataURL(file)};p.append(f);for(let w of db.works){let b=el('div',undefined,'item'),im=el('img');im.src=w.data;im.alt=w.name;b.append(el('strong',w.name),el('p',w.character+' · '+w.date),im);row(b,btn('下載圖片',()=>{let a=el('a');a.href=w.data;a.download=w.name;a.click()}),btn('刪除',()=>{if(confirm('刪除此作品？')){db.works=db.works.filter(x=>x.id!==w.id);save();render()}}));p.append(b)}}if(tab<10){let prev=btn('← 上一步',()=>go(tab-1));prev.disabled=tab===0;$('bottom').append(prev);if(tab<9)$('bottom').append(btn('下一步 →',()=>go(tab+1),'primary'));$('bottom').append(btn('全部重設',()=>{if(confirm('清空目前草稿？已儲存角色與作品不受影響。')){db.draft=fresh();editing=null;save();go(0)}}))}}
+function refresh(){let t=$('prompt');if(t)t.value=prompt()}async function copy(){let t=$('prompt');try{await navigator.clipboard.writeText(prompt());status('✓ 已複製指令')}catch(e){t.focus();t.select();status('請按 Ctrl+C 或長按選取文字複製。')}}function openAI(url){window.open(url,'_blank','noopener,noreferrer');copy()}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}function store(){let name=db.draft.v.角色名稱||'未命名角色';let c={id:editing||uid(),name,date:new Date().toLocaleString(),data:structuredClone(db.draft)};let i=db.characters.findIndex(x=>x.id===c.id);if(i<0)db.characters.push(c);else db.characters[i]=c;editing=c.id;save();if(tab===10)render()}function download(data,name,type){let a=el('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function cleanDraft(d){if(!d||typeof d!=='object'||!d.v||typeof d.v!=='object')throw Error('角色格式不符');let base=fresh(),clean=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>typeof v==='string'&&sections.some(s=>s[1].some(f=>f[0]===k))));return {...base,v:{...base.v,...clean(d.v)},members:Object.fromEntries([2,3,4,5].filter(i=>d.members?.[i]).map(i=>[i,clean(d.members[i])])),acc:Array.isArray(d.acc)?accessories.filter(x=>d.acc.includes(x)):base.acc,fx:Array.isArray(d.fx)?effects.filter(x=>d.fx.includes(x)):base.fx,intro:Array.isArray(d.intro)?intros.filter(x=>d.intro.includes(x)):base.intro,extra:typeof d.extra==='string'?d.extra:'',mode:modes.includes(d.mode)?d.mode:base.mode}}
+function validate(o){if(!o||!Array.isArray(o.characters)||!Array.isArray(o.works))throw Error('備份格式不符');return {draft:cleanDraft(o.draft),characters:o.characters.map(c=>({id:String(c.id||uid()),name:String(c.name||'未命名'),date:String(c.date||''),data:cleanDraft(c.data)})),works:o.works.filter(w=>typeof w.data==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(w.data)).map(w=>({id:String(w.id||uid()),name:String(w.name||'作品'),date:String(w.date||''),character:String(w.character||''),data:w.data}))}}
+function importFile(){let f=el('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let o=JSON.parse(await f.files[0].text());if(o.v){let d=cleanDraft(o);if(!confirm('匯入角色並取代目前草稿？'))return;db.draft=d}else{let next=validate(o);if(!confirm('以備份取代全部角色、作品及草稿？'))return;db=next}editing=null;save();render()}catch(e){status('匯入失敗：'+e.message)}};f.click()}render();
+</script></body></html>
